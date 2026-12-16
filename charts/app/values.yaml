@@ -1,0 +1,36 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/xmavv/devops
+  pullPolicy: IfNotPresent #czy przy starcie poda sciagnac z registry
+  tag: "master"
+
+service:
+  type: ClusterIP
+  port: 5000
+
+app:
+  env:
+    DEBUG: "False"
+  secretKey: "koty"
+
+persistence:
+  enabled: true
+  size: 100Mi
+  mountPath: /app/database   #volume w docker-compose
+  accessMode: ReadWriteOnce
+
+ingress:
+  enabled: true
+  hosts:
+    - host: django.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    memory: 512Mi
